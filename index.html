@@ -1,128 +1,138 @@
-<!DOCTYPE html>  
-<html lang="en">  
-<head>  
-    <meta charset="UTF-8">  
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">  
-    <title>ModStudyVerse | Educational Portal</title>  
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">  
-    <link rel="stylesheet" href="style.css">
-</head>  
-<body oncontextmenu="return false;">  
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Update Available - ModEduZone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-    <div id="toast">Notification</div>  
+        body {
+            background-color: #0b0f19;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
 
-    <div id="popupModal">  
-        <div class="modal-card">  
-            <div class="modal-close-corner" onclick="closePopup()">✕</div>  
-            <img src="https://i.postimg.cc/y89NHQLc/Meta-AI-modstudyverse-telegram-512-20261026-115015.png" class="modal-logo" alt="Logo">  
-            <h3 class="modal-title">JOIN COMMUNITY</h3>  
-            <p class="modal-text">Get instant access to free batches, test series and exclusive study updates.</p>  
-            <div class="modal-buttons">  
-                <button onclick="openExternal('https://t.me/+xpdTy_5DgUZkMjk1')" class="btn-social btn-telegram"><i class="fa-brands fa-telegram"></i> Telegram Channel</button>  
-                <button onclick="openExternal('https://t.me/+xpdTy_5DgUZkMjk1')" class="btn-social btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp Channel</button>  
-                <button class="btn-social btn-close-main" onclick="closePopup()">Continue Portal</button>  
-            </div>  
-        </div>  
-    </div>  
+        .update-card {
+            background: #111827;
+            border: 2px solid #ff9900;
+            box-shadow: 0 0 25px rgba(255, 153, 0, 0.4);
+            border-radius: 16px;
+            max-width: 420px;
+            width: 100%;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
 
-    <div id="splash-screen">  
-        <div class="splash-avatar">  
-            <img src="https://i.postimg.cc/y89NHQLc/Meta-AI-modstudyverse-telegram-512-20261026-115015.png" alt="Logo">  
-        </div>  
-        <div class="splash-divider"></div>  
-        <div class="splash-title">MooEduZone</div>  
-        <div class="splash-subtitle">EDUCATION MUST BE FREE FOR EVERYONE</div>  
-    </div>  
+        .badge {
+            background: rgba(255, 153, 0, 0.15);
+            color: #ff9900;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 153, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
 
-    <div class="app-container">  
+        h1 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #ffaa00;
+        }
 
-        <div class="brand-header">  
-            <div class="header-profile">  
-                <img src="https://i.postimg.cc/y89NHQLc/Meta-AI-modstudyverse-telegram-512-20261026-115015.png" alt="Profile" class="profile-img">  
-                <div class="profile-info">  
-                    <span class="profile-title">ModStudyVerse</span>  
-                </div>  
-            </div>  
-            <div class="header-right-actions">
-                <button class="notification-badge-btn" onclick="showToast('No new notifications')">
-                    <i class="fa-solid fa-bell"></i>
-                    <span class="badge-dot">1</span>
-                </button>
-            </div>
-        </div>  
+        p {
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
 
-        <div class="welcome-banner">
-            <h2>Welcome to <span class="highlight-text">ModStudyVerse</span></h2>
-            <p>Education Must Be <span class="free-text">Free</span> For Everyone</p>
-        </div>
+        .features-list {
+            text-align: left;
+            background: #1f2937;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #ff9900;
+        }
 
-        <div class="telegram-promo-card" onclick="openExternal('https://t.me/+xpdTy_5DgUZkMjk1')">
-            <div class="promo-left">
-                <div class="promo-icon"><i class="fa-brands fa-telegram"></i></div>
-                <div class="promo-text">
-                    <span class="promo-title">Join Our Telegram</span>
-                    <span class="promo-sub"><span class="online-dot"></span> 73,911 JOINED</span>
-                </div>
-            </div>
-            <div class="promo-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-        </div>
+        .features-list li {
+            font-size: 13px;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
 
-        <div class="header-search">  
-            <div class="search-box">  
-                <i class="fa-solid fa-magnifying-glass"></i>  
-                <input type="text" id="searchInput" placeholder="Search platforms or exams..." onkeyup="filterApps()">  
-            </div>  
-        </div>  
+        .features-list li:last-child {
+            margin-bottom: 0;
+        }
 
-        <div class="category-pills">
-            <button class="pill active" onclick="filterCategory('all', this)">All</button>
-            <button class="pill" onclick="filterCategory('jee', this)">JEE / NEET</button>
-            <button class="pill" onclick="filterCategory('govt', this)">Govt exams</button>
-            <button class="pill" onclick="filterCategory('board', this)">Board exams</button>
-        </div>
+        .features-list li::before {
+            content: "⚡";
+            margin-right: 8px;
+            color: #ffaa00;
+        }
 
-        <div id="main-content">  
-            <div id="tab-apps">  
-                <div class="section-title">  
-                    <div class="title-with-dot">  
-                        <span class="live-dot"></span>  
-                        <span>All Active App</span>  
-                    </div>  
-                    <span id="active-count" style="color: var(--text-secondary); font-weight: 600; font-size: 12px;">0 Available</span>  
-                </div>  
-                <div class="app-grid" id="active-apps-list"></div>  
-            </div>  
+        .btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #ff9900, #ff5500);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 153, 0, 0.3);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
 
-            <div id="tab-favorites" class="hidden">  
-                <div class="section-title">  
-                    <div class="title-with-dot">  
-                        <span class="live-dot"></span>  
-                        <span>Saved Favorites</span>  
-                    </div>  
-                </div>  
-                <div class="app-grid" id="favorites-apps-list"></div>  
-            </div>  
-        </div>  
+        .btn:active {
+            transform: scale(0.98);
+        }
 
-        <div class="footer-branding">
-            <p>© 2026 MODSTUDYVERSE ECOSYSTEM</p>
-        </div>
+        .watermark {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #64748b;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
 
-        <div class="bottom-nav">  
-            <div class="nav-wrapper">  
-                <div class="nav-item active" id="nav-apps" onclick="switchTab('apps', this)">  
-                    <i class="fa-solid fa-rocket"></i>  
-                    <span>Active</span>  
-                </div>  
-                <div class="nav-item" id="nav-favorites" onclick="switchTab('favorites', this)">  
-                    <i class="fa-solid fa-heart"></i>  
-                    <span>Favorites</span>  
-                </div>  
-            </div>  
-        </div>  
+    <div class="update-card">
+        <span class="badge">New Update Available</span>
+        <h1> App Upgrade</h1>
+        <p>Purani app me aa rahi problems ko fix karke naya aur stable version release kar diya gaya hai.</p>
+        
+        <ul class="features-list">
+            <li>10+ New Institutes Added</li>
+            <li>All Bugs & Crash Fixed</li>
+            <li>Smooth & Fast Performance</li>
+        </ul>
 
-    </div>  
+        <a href="https://t.me/Study_group_App" class="btn" target="_blank">Join Telegram & Get New App</a>
 
-    <script src="script.js"></script>
-</body>  
+        <div class="watermark">MADXROHITBIHAR • ModEduZone</div>
+    </div>
+
+</body>
 </html>
